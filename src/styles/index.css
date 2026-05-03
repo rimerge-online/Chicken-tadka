@@ -1,0 +1,296 @@
+/* ============================================
+   CHICKEN TADKA - Global Design System
+   Theme: Deep Maroon, Golden Yellow, Warm Orange
+   ============================================ */
+
+:root {
+  /* Primary Colors - From Logo */
+  --color-maroon: #8B1A1A;
+  --color-maroon-deep: #6B0F0F;
+  --color-maroon-light: #A52A2A;
+  --color-gold: #D4A017;
+  --color-gold-light: #F0C040;
+  --color-gold-pale: #FFE4A0;
+  --color-orange: #E8720C;
+  --color-orange-warm: #F59E0B;
+
+  /* Neutrals */
+  --color-cream: #FFF8EE;
+  --color-cream-dark: #F5E6D3;
+  --color-bg-dark: #1A0A0A;
+  --color-bg-section: #120808;
+  --color-text-light: #FFF5E6;
+  --color-text-muted: #C4A882;
+  --color-text-dark: #2D1810;
+
+  /* Gradients */
+  --gradient-gold: linear-gradient(135deg, #D4A017, #F0C040, #D4A017);
+  --gradient-maroon: linear-gradient(135deg, #8B1A1A, #A52A2A, #8B1A1A);
+  --gradient-fire: linear-gradient(135deg, #E8720C, #D4A017, #F0C040);
+  --gradient-dark: linear-gradient(180deg, #1A0A0A 0%, #2D1810 100%);
+
+  /* Typography */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Poppins', 'Segoe UI', sans-serif;
+  --font-accent: 'Dancing Script', cursive;
+
+  /* Spacing */
+  --section-padding: 120px 0;
+  --container-width: 1280px;
+
+  /* Shadows */
+  --shadow-gold: 0 0 30px rgba(212, 160, 23, 0.3);
+  --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+  /* Transitions */
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: var(--font-body);
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.section-header-wrapper {
+  position: relative;
+  text-align: center;
+  margin-bottom: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.watermark-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 16rem;
+  font-weight: 900;
+  color: rgba(212, 160, 23, 0.2);
+  -webkit-text-stroke: 4px rgba(212, 160, 23, 0.8);
+  text-shadow: 0 0 50px rgba(212, 160, 23, 0.6);
+  font-family: var(--font-heading), 'Noto Serif Devanagari', serif;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+  letter-spacing: 12px;
+}
+
+.section-header {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 700px;
+  
+  /* Glassmorphism Effect */
+  background: rgba(26, 10, 10, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 160, 23, 0.2);
+  border-radius: 30px;
+  padding: 40px 40px 0;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 16px;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  z-index: 1;
+}
+
+.section-subtitle {
+  font-family: var(--font-accent);
+  font-size: 1.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-divider {
+  width: 80px;
+  height: 3px;
+  background: var(--gradient-gold);
+  margin: 0 auto 40px;
+  border-radius: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-divider::before {
+  content: '🔥';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 160, 23, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(212, 160, 23, 0.6); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes flame-flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  25% { transform: scaleY(1.05) scaleX(0.98); }
+  50% { transform: scaleY(0.95) scaleX(1.02); }
+  75% { transform: scaleY(1.03) scaleX(0.97); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   Particles / Floating Spice Elements
+   ============================================ */
+.spice-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 1024px) {
+  .section-title {
+    font-size: 2.5rem;
+  }
+  .watermark-bg {
+    font-size: 10rem;
+  }
+  :root {
+    --section-padding: 80px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-header {
+    padding: 30px 20px 0;
+    border-radius: 20px;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+  .watermark-bg {
+    font-size: 8rem;
+    -webkit-text-stroke: 2px rgba(212, 160, 23, 0.5);
+  }
+  .section-subtitle {
+    font-size: 1.2rem;
+  }
+  :root {
+    --section-padding: 60px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.75rem;
+  }
+  .watermark-bg {
+    font-size: 4.5rem;
+  }
+  html {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,238 @@
+/* ============================================
+   Specials Section
+   ============================================ */
+.specials-section {
+  padding: var(--section-padding);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(139, 26, 26, 0.2) 0%, transparent 50%),
+    var(--color-bg-dark);
+}
+
+.specials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-bottom: 80px;
+}
+
+/* Special Card */
+.special-card {
+  background: rgba(139, 26, 26, 0.12);
+  border: 1px solid rgba(212, 160, 23, 0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.special-card:hover {
+  border-color: rgba(212, 160, 23, 0.4);
+  box-shadow: var(--shadow-hover);
+}
+
+.special-image-wrapper {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.special-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.special-card:hover .special-image {
+  transform: scale(1.1);
+}
+
+.special-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(26, 10, 10, 0.8));
+}
+
+.special-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--gradient-gold);
+  color: var(--color-bg-dark);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.special-price {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: rgba(26, 10, 10, 0.8);
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+}
+
+.special-content {
+  padding: 24px;
+}
+
+.special-subtitle {
+  font-family: var(--font-accent);
+  font-size: 0.9rem;
+  color: var(--color-orange);
+}
+
+.special-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--color-text-light);
+  margin: 4px 0 10px;
+  font-weight: 700;
+}
+
+.special-desc {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.special-btn {
+  background: transparent;
+  border: 2px solid var(--color-gold);
+  color: var(--color-gold);
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  width: 100%;
+}
+
+.special-btn:hover {
+  background: var(--gradient-gold);
+  color: var(--color-bg-dark);
+}
+
+/* Promo Banner */
+.promo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    linear-gradient(135deg, rgba(139, 26, 26, 0.6), rgba(107, 15, 15, 0.8)),
+    url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4a017' fill-opacity='0.05'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  border: 2px solid rgba(212, 160, 23, 0.3);
+  border-radius: 20px;
+  padding: 40px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.promo-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(212, 160, 23, 0.15) 0%, transparent 60%);
+  border-radius: 50%;
+}
+
+.promo-content {
+  position: relative;
+  z-index: 1;
+}
+
+.promo-badge {
+  display: inline-block;
+  background: var(--gradient-gold);
+  color: var(--color-bg-dark);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.promo-title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--color-text-light);
+  margin-bottom: 8px;
+}
+
+.promo-desc {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.promo-price-section {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.promo-price {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--color-gold);
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(212, 160, 23, 0.5);
+}
+
+.promo-only {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 1100px) {
+  .specials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .promo-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 32px 24px;
+    gap: 24px;
+  }
+
+  .promo-title {
+    font-size: 1.4rem;
+  }
+
+  .promo-price {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .specials-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
