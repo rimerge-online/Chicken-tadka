@@ -62,6 +62,15 @@ export default function Hero() {
           transition={{ duration: 0.8, ease: 'easeOut' }}
         >
           <motion.div
+            className="hero-brand-logo"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <img src="/images/logo.png" alt="Chicken Tadka Official Logo" className="hero-logo-img" />
+          </motion.div>
+
+          <motion.div
             className="hero-badge"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -116,7 +125,7 @@ export default function Hero() {
           {/* Stats */}
           <div className="hero-stats">
             <div className="hero-stat">
-              <span className="hero-stat-number">5+</span>
+              <span className="hero-stat-number">10+</span>
               <span className="hero-stat-label">Years Serving</span>
             </div>
             <div className="hero-stat-divider" />

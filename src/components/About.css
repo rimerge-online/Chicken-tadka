@@ -32,7 +32,7 @@
 
 .about-image-frame img {
   width: 100%;
-  height: 400px;
+  height: 350px;
   object-fit: cover;
   transition: transform 0.6s ease;
 }
@@ -171,8 +171,9 @@
    ============================================ */
 @media (max-width: 900px) {
   .about-story {
-    flex-direction: column;
+    flex-direction: column-reverse;
     gap: 40px;
+    text-align: center;
   }
 
   .about-features {
@@ -180,20 +181,26 @@
   }
 
   .about-experience-badge {
-    right: 10px;
-    bottom: -10px;
-    width: 100px;
-    height: 100px;
+    right: 50%;
+    transform: translateX(50%);
+    bottom: -30px;
+    width: 110px;
+    height: 110px;
   }
 
   .experience-number {
-    font-size: 1.6rem;
+    font-size: 1.8rem;
+  }
+
+  .about-highlights {
+    justify-content: center;
   }
 }
 
 @media (max-width: 600px) {
   .about-features {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .about-story-title {
@@ -202,5 +209,16 @@
 
   .about-highlights {
     grid-template-columns: 1fr;
+    display: inline-flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .about-feature-card {
+    padding: 24px 20px;
+  }
+
+  .about-image-frame img {
+    height: 280px;
   }
 }

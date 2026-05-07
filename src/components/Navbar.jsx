@@ -53,7 +53,7 @@ export default function Navbar() {
             <FiPhone /> <span>+91 9826961784</span>
           </div>
           <div className="top-bar-item">
-            <FiMapPin /> <span>Nehru Nagar,Bhopal</span>
+            <FiMapPin /> <span>Nehru Nagar, Bhopal</span>
           </div>
           <div className="top-bar-item top-bar-hours">
             🕐 Open: 11:00 AM - 11:00 PM
@@ -66,14 +66,7 @@ export default function Navbar() {
         <div className="container navbar-content">
           {/* Logo */}
           <a href="#home" className="navbar-logo" onClick={() => handleNavClick('#home')}>
-            <div className="logo-icon">
-              <div className="logo-flame">🔥</div>
-              <GiChickenLeg className="logo-chicken" />
-            </div>
-            <div className="logo-text">
-              <span className="logo-name">Chicken</span>
-              <span className="logo-tagline">Tadka</span>
-            </div>
+            <img src="/images/logo.png" alt="Chicken Tadka Logo" className="logo-img" />
           </a>
 
           {/* Desktop Nav Links */}

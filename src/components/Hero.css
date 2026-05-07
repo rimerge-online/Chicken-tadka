@@ -66,6 +66,18 @@
   margin-bottom: 24px;
 }
 
+.hero-logo-img {
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(232, 114, 12, 0.6)) drop-shadow(0 0 20px rgba(212, 160, 23, 0.4));
+  animation: logo-text-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes logo-text-glow {
+  0% { filter: drop-shadow(0 0 8px rgba(232, 114, 12, 0.5)) drop-shadow(0 0 15px rgba(212, 160, 23, 0.3)); }
+  100% { filter: drop-shadow(0 0 15px rgba(232, 114, 12, 0.8)) drop-shadow(0 0 25px rgba(212, 160, 23, 0.6)); }
+}
+
 .hero-badge-icon {
   animation: flame-flicker 1.5s ease-in-out infinite;
 }
@@ -265,8 +277,8 @@
 .scroll-indicator {
   position: absolute;
   bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -298,8 +310,9 @@
   }
 
   .hero-content {
-    flex-direction: column;
+    flex-direction: column-reverse;
     text-align: center;
+    gap: 40px;
   }
 
   .hero-text {
@@ -309,11 +322,13 @@
     align-items: center;
   }
 
-  .hero-title-line2 { font-size: 2.4rem; }
-  .hero-title-line3 { font-size: 2.8rem; }
+  .hero-title-line2 { font-size: 2.2rem; margin-bottom: 5px; }
+  .hero-title-line3 { font-size: 2.6rem; }
 
   .hero-description {
     max-width: 100%;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
   }
 
   .hero-buttons {
@@ -341,9 +356,24 @@
 }
 
 @media (max-width: 480px) {
-  .hero-title-line2 { font-size: 2rem; }
+  .hero { padding-top: 100px; }
+  .hero-title-line2 { font-size: 1.8rem; }
   .hero-title-line3 { font-size: 2.2rem; }
-  .hero-btn { padding: 12px 24px; font-size: 0.9rem; }
-  .hero-stats { gap: 16px; }
-  .hero-stat-number { font-size: 1.4rem; }
+  .hero-btn { 
+    padding: 12px 20px; 
+    font-size: 0.85rem; 
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-buttons {
+    width: 100%;
+    gap: 12px;
+  }
+  .hero-stats { gap: 12px; }
+  .hero-stat-number { font-size: 1.2rem; }
+  .hero-stat-label { font-size: 0.7rem; }
+  .hero-image-container {
+    width: 200px;
+    height: 200px;
+  }
 }

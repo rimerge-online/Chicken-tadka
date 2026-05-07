@@ -6,69 +6,60 @@ import './Menu.css';
 const menuCategories = [
   { id: 'starters', name: 'Starters', icon: '🍗' },
   { id: 'main-course', name: 'Main Course', icon: '🍛' },
-  { id: 'biryani', name: 'Biryani & Rice', icon: '🍚' },
+  { id: 'veg', name: 'Veg Specials', icon: '🥘' },
   { id: 'roti', name: 'Roti & Breads', icon: '🫓' },
-  { id: 'veg', name: 'Veg Main Course', icon: '🥘' },
-  { id: 'combos', name: 'Special Combos', icon: '⭐' },
+  { id: 'rolls', name: 'Rolls & Specials', icon: '🌯' },
+  { id: 'combos', name: 'Best Combos', icon: '⭐' },
 ];
 
 const menuItems = {
   starters: [
-    { name: 'Chilli Chicken', price: '₹140', desc: 'Indo-Chinese style spicy chicken tossed with peppers', tag: 'Bestseller' },
-    { name: 'Chicken Tandoori', price: '₹200 / 4PIC', desc: 'Classic tandoor-roasted chicken marinated in spices', tag: 'Popular' },
-    { name: 'Chicken Tikka', price: '₹160', desc: 'Boneless chicken chunks grilled in tandoor', tag: '' },
-    { name: 'Chicken Lollipop', price: '₹200 / 8PIC', desc: 'Crispy fried chicken wings shaped as lollipops', tag: '' },
-    { name: 'Chicken Wings', price: '₹120', desc: 'Juicy deep-fried wings with special seasoning', tag: '' },
-    { name: 'Chicken Hyderabadi Tikka', price: '₹160', desc: 'Hyderabadi-style spiced chicken tikka', tag: 'Spicy' },
-    { name: 'Chicken Tikka Tangdi', price: '₹280 / 4PIC', desc: 'Whole leg pieces marinated and grilled', tag: '' },
-    { name: 'Chicken Tandoori Malai', price: '₹200 / 4PIC', desc: 'Creamy mild tandoori with cream & cheese', tag: 'Chef Special' },
-    { name: 'Chicken Fry', price: '₹160 / 500g', desc: 'Deep-fried golden chicken pieces', tag: '' },
-    { name: 'Chicken Chaap Fry', price: '₹110 / 500g', desc: 'Crispy fried chicken chaap pieces', tag: '' },
-    { name: 'Chicken Fry Papad', price: '₹160 / 1PIC', desc: 'Unique papad-coated chicken fry', tag: '' },
-    { name: 'Chicken Shammi Kabab', price: '₹80 / 5PIC', desc: 'Minced chicken patties with aromatic spices', tag: '' },
-    { name: 'Paneer Tikka', price: '₹160', desc: 'Grilled cottage cheese with peppers & onions', tag: 'Veg' },
-    { name: 'Paneer Sashlik', price: '₹80', desc: 'Skewered paneer with vegetables', tag: 'Veg' },
+    { name: 'Chilli Chicken', price: '₹100 / ₹170', desc: 'Indo-Chinese style spicy chicken tossed with peppers', tag: 'Bestseller' },
+    { name: 'Chicken Noodles', price: '₹140', desc: 'Stir-fried noodles with chicken and vegetables', tag: '' },
+    { name: 'Chicken Biryani', price: '₹70 / ₹120', desc: 'Fragrant basmati rice layered with spiced chicken', tag: 'Popular' },
+    { name: 'Chicken Tikka', price: '₹110 / ₹200', desc: 'Boneless chicken chunks grilled in tandoor', tag: '' },
+    { name: 'Chicken Tangdi', price: '₹150 (3P) / ₹270 (6P)', desc: 'Whole leg pieces marinated and grilled', tag: '' },
+    { name: 'Chicken Lollipop', price: '₹110 (5P) / ₹200 (10P)', desc: 'Crispy fried chicken wings shaped as lollipops', tag: '' },
+    { name: 'Fish Fry', price: '₹110 / ₹220', desc: 'Crispy deep-fried fish (250g / 500g)', tag: '' },
+    { name: 'Chicken Fry', price: '₹100 / ₹200', desc: 'Golden deep-fried chicken (250g / 500g)', tag: '' },
+    { name: 'Boneless Chicken', price: '₹110 / ₹210', desc: 'Tender boneless chicken fry (250g / 500g)', tag: '' },
+    { name: 'Pathri Kaleji', price: '₹80 / ₹160', desc: 'Spiced kaleji fry (250g / 500g)', tag: '' },
+    { name: 'Chicken Wings', price: '₹110', desc: 'Juicy deep-fried wings with seasoning', tag: '' },
+    { name: 'Chicken Shami Kabab', price: '₹80 (5P)', desc: 'Minced chicken patties with aromatic spices', tag: '' },
   ],
   'main-course': [
-    { name: 'Butter Chicken', price: '₹280', desc: 'Rich, creamy tomato-based chicken curry', tag: 'Bestseller' },
-    { name: 'Kadai Chicken', price: '₹260', desc: 'Spicy chicken cooked in kadai with bell peppers', tag: 'Popular' },
-    { name: 'Chicken Masala', price: '₹260', desc: 'Classic chicken in aromatic masala gravy', tag: '' },
-    { name: 'Bihari Chicken', price: '₹180', desc: 'Authentic Bihari-style spicy chicken curry', tag: 'Spicy' },
-    { name: 'Chicken Curry', price: '₹240', desc: 'Home-style chicken curry with traditional spices', tag: '' },
-    { name: 'Chicken Kali Mirch', price: '₹280', desc: 'Black pepper chicken in creamy sauce', tag: '' },
-    { name: 'Handi Chicken', price: '₹280', desc: 'Slow-cooked chicken in a traditional handi pot', tag: 'Chef Special' },
-    { name: 'Chicken Keema Masala', price: '₹250', desc: 'Minced chicken cooked with spices & peas', tag: '' },
-    { name: 'Tadka Curry (Signature)', price: '₹350 / 8PIC', desc: 'Our signature dish with live tadka preparation', tag: '🔥 Signature' },
-    { name: 'Egg Curry', price: '₹120', desc: 'Boiled eggs in rich onion-tomato gravy', tag: '' },
-  ],
-  biryani: [
-    { name: 'Chicken Biryani', price: '₹140', desc: 'Fragrant basmati rice layered with spiced chicken', tag: 'Bestseller' },
-    { name: 'Egg Biryani', price: '₹100', desc: 'Biryani rice with boiled egg and spices', tag: '' },
-    { name: 'Jeera Rice', price: '₹80', desc: 'Cumin-tempered steamed basmati rice', tag: '' },
-    { name: 'Plain Rice', price: '₹60', desc: 'Steamed basmati rice', tag: '' },
-    { name: 'Dal Chawal', price: '₹80', desc: 'Comforting lentils served with rice', tag: '' },
-  ],
-  roti: [
-    { name: 'Tawa Roti', price: '₹08', desc: 'Fresh whole wheat flatbread on tawa', tag: '' },
-    { name: 'Butter Roti', price: '₹10', desc: 'Roti topped with a generous dollop of butter', tag: '' },
-    { name: 'Tandoori Roti', price: '₹15', desc: 'Clay oven-baked whole wheat bread', tag: '' },
-    { name: 'Butter Naan', price: '₹30', desc: 'Soft naan brushed with butter', tag: 'Popular' },
-    { name: 'Garlic Naan', price: '₹40', desc: 'Naan topped with garlic & coriander', tag: '' },
-    { name: 'Lachha Paratha', price: '₹25', desc: 'Layered, flaky whole wheat paratha', tag: '' },
+    { name: 'Butter Chicken', price: '₹200 / ₹350', desc: 'Rich, creamy tomato-based chicken curry', tag: 'Bestseller' },
+    { name: 'Chicken Masala', price: '₹170 / ₹310', desc: 'Classic chicken in aromatic masala gravy', tag: 'Popular' },
+    { name: 'Kadai Chicken', price: '₹200 / ₹310', desc: 'Spicy chicken cooked in kadai with peppers', tag: '' },
+    { name: 'Kaleji Masala', price: '₹110 / ₹200', desc: 'Kaleji cooked in rich spicy masala', tag: '' },
+    { name: 'Chicken Curry', price: '₹140 / ₹270', desc: 'Home-style chicken curry with traditional spices', tag: '' },
+    { name: 'Chicken Tikka Masala', price: '₹190 / ₹350', desc: 'Grilled tikka pieces in rich gravy', tag: 'Chef Special' },
+    { name: 'Egg Curry', price: '₹70 (2P) / ₹120 (4P)', desc: 'Boiled eggs in rich onion-tomato gravy', tag: '' },
+    { name: 'Fish Curry', price: '₹160 / ₹310', desc: 'Traditional fish curry with coastal spices', tag: '' },
+    { name: 'Mutton Curry', price: '₹250 / ₹450', desc: 'Slow-cooked tender mutton in rich gravy', tag: 'Premium' },
   ],
   veg: [
-    { name: 'Shahi Paneer', price: '₹150', desc: 'Paneer in rich, creamy cashew gravy', tag: 'Popular' },
-    { name: 'Kadai Paneer', price: '₹140', desc: 'Paneer with bell peppers in kadai masala', tag: '' },
-    { name: 'Dal Fry', price: '₹100', desc: 'Yellow lentils tempered with aromatic spices', tag: '' },
-    { name: 'Mix Veg', price: '₹120', desc: 'Seasonal vegetables in spiced gravy', tag: '' },
-    { name: 'Paneer Butter Masala', price: '₹160', desc: 'Paneer in rich buttery tomato sauce', tag: '' },
-    { name: 'Egg Bhurji', price: '₹80', desc: 'Scrambled eggs with onion, tomato & spices', tag: '' },
+    { name: 'Sev Tamatar', price: '₹50 / ₹100', desc: 'Spicy tomato gravy topped with sev', tag: '' },
+    { name: 'Butter Paneer', price: '₹120 / ₹220', desc: 'Paneer in rich buttery tomato sauce', tag: 'Veg Special' },
+    { name: 'Matar Paneer', price: '₹110 / ₹200', desc: 'Cottage cheese and peas in spiced gravy', tag: '' },
+    { name: 'Dal Fry', price: '₹50 / ₹100', desc: 'Yellow lentils tempered with aromatic spices', tag: '' },
+    { name: 'Plain Rice', price: '₹60', desc: 'Steamed basmati rice', tag: '' },
+    { name: 'Jeera Rice', price: '₹100', desc: 'Cumin-tempered steamed basmati rice', tag: '' },
+  ],
+  roti: [
+    { name: 'Rumali Roti', price: '₹07', desc: 'Paper-thin traditional bread', tag: 'Signature' },
+    { name: 'Tandoori Roti', price: '₹10', desc: 'Clay oven-baked whole wheat bread', tag: '' },
+    { name: 'Tandoori Butter Roti', price: '₹15', desc: 'Oven-baked roti with butter', tag: '' },
+    { name: 'Plain Naan', price: '₹30', desc: 'Soft clay-oven baked bread', tag: '' },
+    { name: 'Butter Naan', price: '₹45', desc: 'Naan brushed with extra butter', tag: 'Popular' },
+  ],
+  rolls: [
+    { name: 'Chicken Tikka Roll', price: '₹150', desc: 'Spicy chicken tikka wrapped in fresh roti', tag: 'New' },
+    { name: 'Chicken Roll', price: '₹120', desc: 'Classic chicken wrap with onions and spices', tag: '' },
   ],
   combos: [
-    { name: 'Chicken Curry + 4 Roti + Biryani', price: '₹140', desc: 'Complete meal deal with curry, rotis & biryani', tag: '🔥 Best Value' },
-    { name: 'Anda Curry + 4 Roti + Rice', price: '₹100', desc: 'Egg curry with fresh rotis and steamed rice', tag: 'Value Deal' },
-    { name: 'Family Feast (4 People)', price: '₹499', desc: '2 Main courses + 8 Rotis + Rice + Salad', tag: 'Family' },
-    { name: 'Starter Platter', price: '₹399', desc: 'Assorted chicken starters - Tikka, Lollipop & Wings', tag: 'Party' },
+    { name: 'Chicken Curry + 4 Roti + Biryani', price: '₹170', desc: 'A complete hearty meal with our bestsellers', tag: 'Best Value' },
+    { name: 'Egg Curry + 4 Roti + Rice', price: '₹130', desc: 'Satisfying combo for egg lovers', tag: 'Value Deal' },
   ],
 };
 
@@ -142,18 +133,19 @@ export default function Menu() {
                 whileHover={{ scale: 1.02 }}
               >
                 <div className="menu-card-content">
-                  <div className="menu-card-header">
+                  <div className="menu-item-top">
                     <h4 className="menu-item-name">{item.name}</h4>
-                    {item.tag && (
-                      <span className={`menu-tag ${item.tag.includes('Signature') || item.tag.includes('Best') ? 'tag-signature' : item.tag === 'Spicy' ? 'tag-spicy' : item.tag === 'Veg' ? 'tag-veg' : 'tag-popular'}`}>
-                        {item.tag}
-                      </span>
-                    )}
                   </div>
                   <p className="menu-item-desc">{item.desc}</p>
-                  <div className="menu-card-footer">
+                  <div className="menu-item-bottom">
+                    <div className="menu-item-tags">
+                      {item.tag && (
+                        <span className={`menu-tag ${item.tag.includes('Signature') || item.tag.includes('Best') ? 'tag-signature' : item.tag === 'Spicy' ? 'tag-spicy' : item.tag === 'Veg' ? 'tag-veg' : 'tag-popular'}`}>
+                          {item.tag}
+                        </span>
+                      )}
+                    </div>
                     <span className="menu-item-price">{item.price}</span>
-                    <div className="menu-item-dots" />
                   </div>
                 </div>
               </motion.div>

@@ -70,7 +70,7 @@ export default function About() {
               <div className="about-image-overlay" />
             </div>
             <div className="about-experience-badge">
-              <span className="experience-number">5+</span>
+              <span className="experience-number">10+</span>
               <span className="experience-text">Years of<br />Excellence</span>
             </div>
           </motion.div>
@@ -86,7 +86,7 @@ export default function About() {
             </h3>
             <p className="about-story-desc">
               Born from a passion for authentic Indian cuisine, Chicken Tadka brings you the most
-              flavorful and aromatic chicken dishes prepared with love and tradition. Our chefs
+              flavorful and aromatic chicken dishes prepared with love and tradition. Serving since 2016, our chefs
               use time-honored recipes passed down through generations, combined with the freshest
               ingredients sourced daily.
             </p>

@@ -1,6 +1,6 @@
 import { GiChickenLeg } from 'react-icons/gi';
 import { FiPhone, FiMapPin, FiClock } from 'react-icons/fi';
-import { FaWhatsapp, FaInstagram, FaFacebookF, FaHeart } from 'react-icons/fa';
+import { FaWhatsapp, FaInstagram, FaHeart, FaEnvelope } from 'react-icons/fa';
 import './Footer.css';
 
 const quickLinks = [
@@ -28,23 +28,16 @@ export default function Footer() {
           {/* Brand */}
           <div className="footer-brand">
             <div className="footer-logo">
-              <div className="footer-logo-icon">
-                <span className="footer-flame">🔥</span>
-                <GiChickenLeg className="footer-chicken-icon" />
-              </div>
-              <div>
-                <span className="footer-brand-name">Chicken</span>
-                <span className="footer-brand-tagline">Tadka</span>
-              </div>
+              <img src="/images/logo.png" alt="Chicken Tadka Logo" className="footer-logo-img" />
             </div>
             <p className="footer-brand-desc">
               Where every dish tells a story of tradition, passion, and the perfect blend of Indian spices.
               Taste the authentic flavors that keep our customers coming back.
             </p>
             <div className="footer-social-links">
-              <a href="#" className="footer-social" aria-label="WhatsApp"><FaWhatsapp /></a>
+              <a href="https://wa.me/919826961784" target="_blank" rel="noopener noreferrer" className="footer-social" aria-label="WhatsApp"><FaWhatsapp /></a>
               <a href="#" className="footer-social" aria-label="Instagram"><FaInstagram /></a>
-              <a href="#" className="footer-social" aria-label="Facebook"><FaFacebookF /></a>
+              <a href="mailto:chickentadka2016@gmail.com" className="footer-social" aria-label="Email"><FaEnvelope /></a>
             </div>
           </div>
 
@@ -88,13 +81,13 @@ export default function Footer() {
               <div className="footer-contact-item">
                 <FiPhone className="footer-contact-icon" />
                 <div>
-                  <p>+91 98765 43210</p>
-                  <p>+91 12345 67890</p>
+                  <p>+91 9826961784</p>
+                  <p>+91 8310804848</p>
                 </div>
               </div>
               <div className="footer-contact-item">
                 <FiMapPin className="footer-contact-icon" />
-                <p>Main Market Road,<br />Your City, State</p>
+                <p>Shop No. 8, 9, 10, P.N.T. Road,<br />Nehru Nagar Chouraha, Bhopal</p>
               </div>
               <div className="footer-contact-item">
                 <FiClock className="footer-contact-icon" />

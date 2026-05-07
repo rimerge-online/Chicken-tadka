@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { FiPhone, FiMapPin, FiClock, FiSend, FiMessageSquare, FiUser, FiMail } from 'react-icons/fi';
-import { FaWhatsapp, FaInstagram, FaFacebookF } from 'react-icons/fa';
+import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
 import './Contact.css';
 
 const contactInfo = [
@@ -14,7 +14,7 @@ const contactInfo = [
   {
     icon: <FiMapPin />,
     title: 'Visit Us',
-    details: ['Nehru Nagar, C Sector', 'Bhopal, Madhya Pradesh 462003'],
+    details: ['Shop No. 8, 9, 10, P.N.T. Road', 'Nehru Nagar Chouraha, Bhopal'],
   },
   {
     icon: <FiClock />,
@@ -27,12 +27,52 @@ export default function Contact() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.05 });
   const [formData, setFormData] = useState({ name: '', phone: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
-    setFormData({ name: '', phone: '', message: '' });
+    setIsSubmitting(true);
+    setSubmitError(false);
+
+    try {
+      // Sending data to Web3Forms API without redirecting
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          // IMPORTANT: Replace this placeholder with your actual access key from Web3Forms
+          // You can get it by entering chickentadka2016@gmail.com at https://web3forms.com/
+          access_key: "e3e95e8a-081d-4380-b111-c8e0a8c1ed4e",
+          name: formData.name,
+          phone: formData.phone,
+          message: formData.message,
+          subject: "New Message from Chicken Tadka Website",
+          from_name: "Chicken Tadka Website",
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setSubmitted(true);
+        setTimeout(() => setSubmitted(false), 3000);
+        setFormData({ name: '', phone: '', message: '' });
+      } else {
+        console.error("Submission failed", result);
+        setSubmitError(true);
+        setTimeout(() => setSubmitError(false), 3000);
+      }
+    } catch (error) {
+      console.error("Error submitting form", error);
+      setSubmitError(true);
+      setTimeout(() => setSubmitError(false), 3000);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -86,14 +126,14 @@ export default function Contact() {
             <div className="contact-socials">
               <p className="social-label">Follow Us</p>
               <div className="social-links">
-                <a href="#" className="social-link social-whatsapp" aria-label="WhatsApp">
+                <a href="https://wa.me/919826961784" target="_blank" rel="noopener noreferrer" className="social-link social-whatsapp" aria-label="WhatsApp">
                   <FaWhatsapp />
                 </a>
                 <a href="#" className="social-link social-instagram" aria-label="Instagram">
                   <FaInstagram />
                 </a>
-                <a href="#" className="social-link social-facebook" aria-label="Facebook">
-                  <FaFacebookF />
+                <a href="mailto:chickentadka2016@gmail.com" className="social-link social-email" aria-label="Email">
+                  <FiMail />
                 </a>
               </div>
             </div>
@@ -150,9 +190,14 @@ export default function Contact() {
                 className="form-submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
+                disabled={isSubmitting}
               >
-                {submitted ? (
+                {isSubmitting ? (
+                  <span>Sending...</span>
+                ) : submitted ? (
                   <span>✅ Message Sent!</span>
+                ) : submitError ? (
+                  <span>❌ Failed to Send</span>
                 ) : (
                   <>
                     <span>Send Message</span>

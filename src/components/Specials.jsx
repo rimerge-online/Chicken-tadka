@@ -4,36 +4,84 @@ import './Specials.css';
 
 const specials = [
   {
-    image: '/images/butter-chicken.png',
-    title: 'Butter Chicken',
+    image: '/images/special-1.jpg',
+    title: 'Special Chicken Curry',
     subtitle: 'Chef\'s Masterpiece',
     description: 'Rich, creamy tomato-based gravy with tender chicken pieces. Our most loved dish that keeps customers coming back for more.',
-    price: '₹280',
+    price: '₹200',
     tag: 'Bestseller',
   },
   {
-    image: '/images/tandoori-chicken.png',
+    image: '/images/special-2.jpg',
     title: 'Tandoori Chicken',
     subtitle: 'Charcoal Grilled',
-    description: 'Juicy whole chicken marinated overnight in yogurt & spices, roasted to perfection in our clay tandoor oven.',
+    description: 'Juicy chicken pieces marinated overnight in yogurt & spices, roasted to perfection in our clay tandoor oven.',
     price: '₹200',
     tag: 'Popular',
   },
   {
-    image: '/images/chicken-biryani.png',
-    title: 'Chicken Biryani',
-    subtitle: 'Dum Style',
-    description: 'Aromatic basmati rice layered with spiced chicken, slow-cooked in sealed handi for that perfect dum flavor.',
+    image: '/images/special-3.jpg',
+    title: 'Chicken Tikka Dry',
+    subtitle: 'Perfect Starter',
+    description: 'Spicy boneless chicken chunks roasted with our secret spices and served with fresh mint chutney.',
+    price: '₹150',
+    tag: 'Must Try',
+  },
+  {
+    image: '/images/special-4.jpg',
+    title: 'Kadai Chicken',
+    subtitle: 'Spicy Delight',
+    description: 'Tender chicken cooked with fresh green chilies, tomatoes, and our special blend of aromatic spices.',
+    price: '₹180',
+    tag: 'New',
+  },
+  {
+    image: '/images/special-5.png',
+    title: 'Spicy Tandoori Platter',
+    subtitle: 'Chef\'s Special',
+    description: 'Our signature extra spicy tandoori chicken platter served hot with mint chutney and onion rings.',
+    price: '₹250',
+    tag: 'Extra Spicy',
+  },
+  {
+    image: '/images/special-6.jpg',
+    title: 'Hot Tandoori Roti',
+    subtitle: 'Freshly Baked',
+    description: 'Soft and hot rotis straight from the tandoor. The perfect accompaniment to our rich gravies.',
+    price: '₹15',
+    tag: 'Classic',
+  },
+  {
+    image: '/images/special-7.jpg',
+    title: 'Chicken Tikka Capsicum',
+    subtitle: 'Sizzling Starter',
+    description: 'Tender chicken tossed with crunchy bell peppers, onions, and our special spicy sauce.',
+    price: '₹160',
+    tag: 'Popular',
+  },
+  {
+    image: '/images/special-8.jpg',
+    title: 'Chicken Shami Kebab',
+    subtitle: 'Melt in Mouth',
+    description: 'Deliciously soft chicken patties made with minced meat and authentic aromatic spices.',
     price: '₹140',
     tag: 'Must Try',
   },
   {
-    image: '/images/chicken-starters.png',
-    title: 'Starter Platter',
-    subtitle: 'Party Special',
-    description: 'An assorted platter of our best starters - Chicken Tikka, Lollipop, and Chicken 65. Perfect for sharing!',
-    price: '₹399',
-    tag: 'New',
+    image: '/images/special-9.jpg',
+    title: 'Tandoori Leg Piece',
+    subtitle: 'Juicy & Tender',
+    description: 'A classic whole chicken leg perfectly marinated and grilled to give a smoky flavor.',
+    price: '₹120',
+    tag: 'Bestseller',
+  },
+  {
+    image: '/images/special-10.jpg',
+    title: 'Tandoori Feast',
+    subtitle: 'Family Platter',
+    description: 'A generous serving of our finest tandoori chicken, perfect for sharing with family and friends.',
+    price: '₹350',
+    tag: 'Combo',
   },
 ];
 
@@ -105,7 +153,7 @@ export default function Specials() {
             <p className="promo-desc">Complete meal at an unbeatable price!</p>
           </div>
           <div className="promo-price-section">
-            <span className="promo-price">₹140</span>
+            <span className="promo-price">₹170</span>
             <span className="promo-only">Only</span>
           </div>
         </motion.div>
