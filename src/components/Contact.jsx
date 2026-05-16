@@ -9,7 +9,7 @@ const contactInfo = [
   {
     icon: <FiPhone />,
     title: 'Call Us',
-    details: ['+91 8310804848', '+91 9826961784'],
+    details: ['+91 9826961784'],
   },
   {
     icon: <FiMapPin />,
