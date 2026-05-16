@@ -82,7 +82,6 @@ export default function Footer() {
                 <FiPhone className="footer-contact-icon" />
                 <div>
                   <p>+91 9826961784</p>
-                  <p>+91 8310804848</p>
                 </div>
               </div>
               <div className="footer-contact-item">
